@@ -387,3 +387,178 @@ body.dark-mode .tech-badge {
 }
 
 
+
+/* Full-screen command view */
+.terminal-launcher {
+    position: fixed;
+    right: 92px;
+    bottom: 30px;
+    z-index: 1000;
+    height: 50px;
+    border: 1px solid #34394b;
+    border-radius: 25px;
+    padding: 0 1.1rem;
+    background: #151725;
+    color: #eff1ff;
+    box-shadow: 0 4px 12px #0002;
+    font: 500 .95rem 'Roboto Mono', monospace;
+    cursor: pointer;
+}
+.terminal-launcher span { color: #80e5ce; margin-right: .35rem; }
+.terminal-launcher:hover { background: #262a40; }
+.terminal-open { overflow: hidden; }
+
+.portfolio-terminal {
+    --shell-bg: #0d0f18;
+    --shell-line: #272b3c;
+    --shell-accent: #80e5ce;
+    --shell-blue: #acbaff;
+    --shell-muted: #a2abc2;
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    background: var(--shell-bg);
+    color: #e6e9f6;
+    color-scheme: dark;
+    font: 1rem/1.65 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+.portfolio-terminal[open] { display: flex; flex-direction: column; }
+.portfolio-terminal::backdrop { background: var(--shell-bg); }
+.portfolio-terminal :focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 3px; }
+.portfolio-terminal button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+    cursor: pointer;
+}
+.terminal-bar, .terminal-keys {
+    display: flex;
+    align-items: center;
+    flex: none;
+    padding: .8rem clamp(1rem, 4vw, 4rem);
+    color: var(--shell-muted);
+    font-size: .875rem;
+}
+.terminal-bar { justify-content: space-between; border-bottom: 1px solid var(--shell-line); }
+#terminal-title { color: #e6e9f6; }
+#terminal-title b { color: var(--shell-accent); margin-right: .5rem; }
+#terminal-title span { color: var(--shell-muted); }
+.terminal-keys { gap: 2rem; border-top: 1px solid var(--shell-line); }
+.portfolio-terminal kbd {
+    color: #d8def0;
+    font: inherit;
+    border: 1px solid #3a4055;
+    border-radius: 4px;
+    padding: .05rem .35rem;
+}
+.terminal-exit kbd { margin-left: .5rem; }
+.portfolio-terminal button:hover { color: white; text-decoration: underline; }
+.terminal-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 4rem; }
+.terminal-sheet {
+    max-width: 62rem;
+    margin: auto;
+    padding: clamp(1.5rem, 7vh, 5rem) clamp(1rem, 5vw, 4rem) 1rem;
+    overflow-wrap: anywhere;
+}
+.terminal-intro pre {
+    width: max-content;
+    margin: 0 0 2rem;
+    font: clamp(.55rem, 3.25vw, 1.45rem)/1.08 Menlo, Consolas, monospace;
+    background: linear-gradient(110deg, #74edd1, #8ecbff 52%, #b9a5ff);
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+}
+.terminal-intro h1 { font-size: 1.25rem; margin: 0; font-weight: 500; }
+.terminal-role, .terminal-intro p { color: var(--shell-muted); }
+.terminal-intro p { margin: 1.8rem 0 .45rem; }
+.portfolio-terminal p { text-align: start; }
+.portfolio-terminal [data-command] { color: var(--shell-accent); }
+.terminal-intro [data-command] { text-decoration: underline; text-underline-offset: .25em; }
+.terminal-shortcuts { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.7rem; }
+.terminal-entry { margin-bottom: 1.3rem; scroll-margin-top: 1.2rem; }
+.terminal-form, .terminal-echo, .terminal-form label {
+    display: flex;
+    align-items: baseline;
+    gap: .65rem;
+}
+.terminal-echo { margin-bottom: .65rem; }
+.terminal-user { color: var(--shell-accent); }
+.terminal-path { color: var(--shell-blue); }
+.terminal-form b, .terminal-echo b { color: #c7a4ff; }
+.terminal-form {
+    position: sticky;
+    bottom: 0;
+    background: var(--shell-bg);
+    padding: .8rem 0;
+}
+.terminal-form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    caret-color: var(--shell-accent);
+    font: inherit;
+}
+.portfolio-terminal input:focus { outline: none; }
+.terminal-form:focus-within b { text-shadow: 0 0 .6rem #c7a4ff; }
+.terminal-form button { display: none; }
+.terminal-help {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .3rem 1.5rem;
+}
+.terminal-help dd { margin: 0; color: var(--shell-muted); }
+.shell-list { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.shell-lines { white-space: pre-wrap; color: var(--shell-muted); }
+.portfolio-terminal .shell-directory { color: var(--shell-blue); font-weight: 500; }
+.portfolio-terminal .shell-file { color: var(--shell-accent); }
+.shell-error { color: #ff9cae; }
+.shell-palette {
+    margin-top: .6rem;
+    width: 16ch;
+    height: 1em;
+    background: linear-gradient(to right, #ff9cae 25%, #80e5ce 25% 50%, #acbaff 50% 75%, #c7a4ff 75%);
+}
+.terminal-result a { color: var(--shell-blue); text-decoration: underline; text-underline-offset: .18em; }
+.terminal-result h2 { color: var(--shell-accent); border: 0; margin: .7rem 0; padding: 0; font-size: 1.1rem; }
+.terminal-result h3 { margin: .5rem 0; font-size: 1rem; }
+.terminal-result h4, .terminal-result p { margin: .5rem 0; }
+.terminal-result p + div, .terminal-result section > div + div { margin-top: 1.5rem; }
+.terminal-result footer, .terminal-result [data-metadata] { color: var(--shell-muted); font-size: .9rem; }
+.terminal-result footer { margin-top: 1.5rem; }
+.terminal-result .profile-bio { color: inherit; font: inherit; margin: 0; }
+.terminal-result ul { padding-left: 1.5rem; }
+.terminal-result li { margin-bottom: .5rem; }
+.terminal-result li::marker { color: var(--shell-accent); }
+@media (pointer: coarse), (max-width: 600px) {
+    .terminal-keys, .terminal-exit kbd { display: none; }
+    .terminal-form button { display: block; color: var(--shell-accent); padding: .4rem; }
+    .terminal-shortcuts button, .terminal-help button { min-height: 2.5rem; }
+    .terminal-help { align-items: center; }
+}
+@media (max-width: 600px) {
+    .terminal-launcher { bottom: 16px; right: 78px; height: 46px; }
+    .theme-toggle { bottom: 16px; right: 16px; height: 46px; width: 46px; }
+    .terminal-help { grid-template-columns: minmax(0, 1fr) 1.3fr; column-gap: .85rem; }
+    .terminal-help button { text-align: left; }
+    .terminal-form label { max-width: 50%; }
+    .terminal-echo { flex-wrap: wrap; }
+    .shell-list button { min-height: 2.5rem; }
+    .terminal-user, #terminal-title span { display: none; }
+    .terminal-shortcuts { column-gap: 1rem; }
+    .terminal-sheet { padding-top: 1.8rem; }
+}
